@@ -8,8 +8,6 @@ JDK 提供了从底层 Socket 到上层 HTTP 客户端的完整 API：直接使�
 
 这些 API 的差异体现在协议层次、连接管理方式、线程模型和功能范围。
 
-本文介绍 Java 网络体系的分层结构、核心网络 API、基于 BIO/NIO 构建的网络组件，以及实际项目中的客户端选型。BIO、NIO 自身的原理不在本文范围内。
-
 ## 2. Java 网络体系
 
 ### 2.1 网络分层
@@ -134,7 +132,7 @@ JDK 11 起，`java.net.http.HttpClient` 提供标准 HTTP 客户端能力，支�
 
 `HttpClient` 只负责 HTTP 传输，不做对象序列化。JSON 的序列化和反序列化通常配合 Jackson、Gson 等工具完成。
 
-第三方客户端（Apache HttpClient、OkHttp）和 Spring 的客户端抽象（`RestClient`、`WebClient`、OpenFeign）见 5.3。
+> 第三方客户端（Apache HttpClient、OkHttp）和 Spring 的客户端抽象（`RestClient`、`WebClient`、OpenFeign）。
 
 ### 4.4 TLS：JSSE 与 SSLContext
 

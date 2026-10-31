@@ -1,8 +1,8 @@
 # 前端相关
 
-[前后端分离](separation_client_server.md)
+[前后端分离](front_separation.md)
 
-[前端的几个知识点](front_dd.md)
+[前端开发的核心概念](front_concept.md)
 
 [VUE框架介绍](vue.md)
 
