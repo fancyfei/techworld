@@ -16,7 +16,6 @@
 - [研发基础](code/README.md)，算法、设计模式，等等。
 - [Java编程语言](java/README.md)，Java基础知识提炼，JVM重点知识笔记，多线程笔记，Spring框架，等等。
 - [前端相关](frontend/README.md)，VUE等。
-- [网络相关](net/README.md) 
 
 ## 项目
 
@@ -28,8 +27,7 @@
 ## 服务端
 
 - [数据相关](data/README.md)，数据库，NoSQL。
-- [云上服务](cloud\README.md) ，AWS云，服务器相关。
+- [计算与云](cloud\README.md) ，网络，AWS云，服务器相关。
 
-## 效率
-- [工具的使用](tools/README.md)
+
 
