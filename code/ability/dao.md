@@ -1,41 +1,39 @@
-# 对开发框架掌握能力要求
-> **Jpa&Mybatis框架**
+# DAO 层框架
 
-MyBatis 是支持普通 SQL查询，存储过程和高级映射的持久层框架。消除了几乎所有的JDBC代码和参数的手工设置以及结果集的检索。MyBatis 使用简单的 XML或注解用于配置和原始映射，
+DAO 层负责封装数据访问，涉及数据源、SQL 执行、对象映射和事务协作。常见技术路线包括 JDBC/JdbcTemplate、JPA/Hibernate、MyBatis 和 Spring Data。先理解它们的分工，再深入项目实际使用的一种或两种。
 
-Jpa是ORM的规范，完整的实体与数据表之间的关系映射，操作实体即操作数据，有强大的HQL。具体的实现流行的是Hibernate。
+## 常见技术路线
 
----
-> **入门**
+- **JDBC / JdbcTemplate**：直接执行 SQL。JDBC 是数据访问基础，JdbcTemplate 用于减少样板代码。
+- **JPA / Hibernate**：采用 ORM 方式操作实体。JPA 是规范，Hibernate 是常见实现。
+- **MyBatis**：负责 SQL 与对象映射，便于控制动态 SQL 和复杂查询。
+- **Spring Data**：通过 Repository 抽象数据访问；Spring Data JPA 构建在 JPA 之上。
 
-1. 了解Jpa（Hibernate）和Mybatis框架使用
-2. 运行基于此两个框架的项目
-3. 了解数据源和连接池
-4. 会写两个框架的CURD
-5. 正常使用分页查询
-6. 理解变量绑定
+国内项目要么全Mybatis+MybatisPlus插件，要么推荐的做法是Jpa做简单的单对象操作，Mybatis处理复杂的查询。
 
-> **掌握**
+## 上手
 
-1. 了解Jpa（Hibernate）和Mybatis框架的原理
-2. 配置数据源和连接池的各个参数
-3. 编写Hql，和自定义SQL
-4. Mybatis的include的用法、动态的条件查询、以及结果集的对象封装
-4. 调用存储过程
-5. 使用事务
+- DAO、数据源、连接池、SQL 执行、结果映射和事务之间的关系。
 
-> **熟练**
+- 使用 `PreparedStatement` 或 JdbcTemplate 完成 CRUD，正确使用参数绑定。
 
-1. 调优HQL
-2. 自定义的分页组件
-3. 配置多数据源
-4. 配置读写分离
+- 配置数据源和连接池，查看实际执行的 SQL 与参数。
 
----
-> 注：
->
-> 因把服务做小的趋势下，复杂的HQL、复杂的SQL不太推荐，连ManyToOne这样的复杂关系，也都放在业务代码中解决了。
->
-> 推荐的做法是Jpa做简单的单对象操作，Mybatis处理复杂的查询。
->
-> Jpa做写操作，Mybatis做写操作。
+  使用 MyBatis 或 JPA/Hibernate 完成 CRUD、分页和基本对象映射。
+
+- 实体与表、属性与字段的对应关系，能处理常见类型转换。
+
+## 独立开发
+
+- 能根据项目技术栈使用 MyBatis 动态 SQL、`resultMap`，或 JPA 实体关联、JPQL/HQL。
+- 使用 Spring Data JPA 的 Repository、查询方法和自定义查询。
+- 正确设置事务边界与回滚规则，处理乐观锁、悲观锁等并发场景。
+- 完成批量写入、批量更新和大数据量分页，理解它们对内存与数据库的影响。
+- 配置 HikariCP、Druid 等连接池的关键参数。
+
+## 排障优化
+
+- 结合 SQL、参数和执行计划定位慢查询，优化 SQL 与对象映射。
+- 识别 N+1 查询、懒加载异常、不合理分页和批量操作带来的问题。
+- 分析连接耗尽、连接泄漏、事务未生效和锁竞争等常见故障。
+- 按实际架构使用多数据源、读写分离或分库分表方案，理解其复杂度和适用边界。

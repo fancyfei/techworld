@@ -1,43 +1,26 @@
-# 对开发框架掌握能力要求
-
-## SpringBoot框架
-一栈式解决方案。比较轻量，也是当前微服务首选基础框架；去掉了spring繁琐的配置，简化了原有spring开发的流程，提供了各种实用的特性如metric，actuctor等等。
-
-> **入门**
-
-1. 了解SpringBoot框架
-2. 运行基于SpringBoot框架的项目
-3. 在现有的SpringBoot项目中实现CRUD
-4. 了解配置类及@Configuration，能配置Bean
-
-> **掌握**
-
-1. 熟悉SpringBoot框架的组成
-2. 独立配置Web项目，包括SpringMVC、Thymeleaf、JPA/Mybatis、内嵌Tomcat等
-3. 熟练使用@Configuration及@Bean相关用法
-4. 认识并调整各种运行参数，如JVM内存大小，端口等
-3. 熟悉各种常见的Starter，如spring-boot-starter-web，spring-boot-starter-test，spring-boot-starter-data-jpa/mybatis-spring-boot-starter等
-5. 能写单元测试
-
-
-> **熟练**
-
-1. 了解SpringBoot项目的打包过程，可以打War和Jar格式
-2. 了解监控及其参数，及API文档组件，并能熟练使用
-3. 熟悉JavaConfig功能
-4. 掌握AutoConfiguration
-5. 搭建完整生产级的SpringBoot项目，完整的开发、部署、运维流程
-6. 能组合FreeMarker、JSP等前端框架，或者是Vue、Angular等JS框架
-7. 可以自定义Starter
-8. 熟悉SpringBoot各个组件，并能配合起来，组成解决方案，如安全，spring-data-jpa，cache，spring-data-redis，定时任务，消息，SpringSession等
-9. 使用其它Servlet容器
-10. 日志配置
-11. 了解SpringSecurity或者Shiro
-
-> 注：
+> # Spring Boot框架
 >
-> Spring开发时的热发布，可以使用JRebel 或者 devtools。
+> Spring Boot 通过 Starter、自动配置和约定简化 Spring 项目搭建。重点是配置管理、自动配置、测试和交付。
 >
-> 安全方面，Spring自己也开始推荐Shiro，还是因为它简单吧。
+> ## 上手
 >
-> WebSocket方面也是很可能接触到的，需要了解一下。
+> - 创建并运行 Spring Boot 项目，在现有项目中完成 CRUD。
+> - 使用 `@Configuration`、`@Bean` 和配置文件管理 Bean 与运行参数。
+> - 常见 Starter 的作用，能使用 Web、测试和数据访问相关 Starter。
+> - 调整端口、配置文件和内嵌服务器参数，区分应用参数与 JVM 参数。
+> - 编写并运行单元测试。
+>
+> ## 独立开发
+>
+> - 独立组合 Spring MVC、数据访问和项目所需的视图或前端技术。
+> - Starter 的依赖组织和自动配置的基本条件，能覆盖默认配置。
+> - 使用外部化配置和 Profile 管理不同环境。
+> - 完成 Jar 或 War 打包、启动和基础部署。
+> - 配置日志，使用 Actuator 获取应用运行信息，并按需接入 API 文档。
+>
+> ## 排障优化
+>
+> - 根据启动日志、配置和自动配置报告定位依赖冲突、配置未生效等问题。
+> - 搭建包含开发、测试、部署和运行监控的完整项目流程。
+> - 按项目需要整合安全、缓存、Redis、消息、定时任务或 WebSocket，不要求全部掌握。
+> - 理解自动配置与 Starter 的实现方式，需要复用通用能力时能自定义 Starter。
