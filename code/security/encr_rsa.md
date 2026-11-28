@@ -1,130 +1,139 @@
-# 常用加密方式-RSA非对称加密算法
+# RSA加解密的数学原理和方案
 
-RSA加密算法是一种非对称加密算法，是目前最常用的公钥加密算法，被ISO推荐为公钥数据加密标准。是1977年由Ron Rivest，Adi Shamir，Leonard Adleman在麻省理工学院工作时一起提出的。
+RSA 是 Ron Rivest、Adi Shamir 和 Leonard Adleman 于 1977 年提出的公钥密码算法。RSA 的安全性依赖大整数分解等数学问题的计算难度，可用于公钥加密和数字签名。
 
-> 非对称加密算法，就是指加密和解密使用不同的密钥，即使用加密密钥进行加密、解密密钥进行解密。
->
-> 之所以也叫公钥加密算法，因为使用时把其中加密密钥（公钥）公开，而解密密钥（私钥）保密（也可以私钥加密公钥解密）。
->
-> 常见的公钥密码算法有：RSA、ECC、ElGamal、Diffie-Hellman、ECDH、ECDSA 和 EdDSA等等。
+RSA加密算法是一种非对称加密算法，是目前最常用的公钥加密算法，被ISO推荐为公钥数据加密标准。
 
-它的使用场景非常多，主要有三大用途：加密与解密、签名与验证、密钥交换。比较常见在HTTPS、SSH等协议中都使用了RSA算法来加密通信过程中的数据（协商会话密钥的过程），数字证书也使用RSA算法。
+## 用途
 
-RSA 可以使用不同长度的密钥：1024、2048、3072、4096、8129、16384 甚至更多。不过小于2048位的密钥等于现在被破解的风险。但是越长的密钥，会消耗更多的计算时间。
+RSA 的主要用途包括：
 
-RSA加密明文最大长度117字节，解密要求密文最大长度为128字节，所以在加密和解密的过程中需要分块进行。
+- **公钥加密**：使用接收方公钥加密少量数据，接收方使用私钥解密。
+- **数字签名**：使用签名者私钥生成签名，验证者使用公钥确认签名和消息。
+- **密钥保护**：在协议中保护会话密钥或配合其他机制建立密钥材料。
 
-### 算法的原理
+RSA 不适合直接加密大文件或长消息。实际系统通常生成随机的对称密钥，用 AES 等算法加密数据，再用 RSA 保护对称密钥，这种组合称为混合加密。
 
-非对称加密算法的核心设想就是，加密和解密使用不同规则，但是密文与明文间可以通过各自的计算逻辑转换。在数论中，用欧拉函数对两个互质数进行计算得到几个数字即可进行密文明文之间的转换。
+新系统通常使用至少 2048 位的 RSA 模长，并根据协议、数据保护期限和合规要求选择更长的密钥。增大模长会提高计算成本，密钥长度也不能弥补不安全填充、随机数或密钥管理带来的问题。
 
-> - 质数：若一个数 𝑝(𝑝>1) 满足它的因子只有 1 和它本身，那么我们称这个数为素数（质数）。
->
-> - 互质：如果两个正整数，除了1以外，没有其他公因子，我们就称这两个数是互质关系。
-> - 欧拉函数：任意给定正整数n，请问在小于等于n的正整数之中，有多少个与n构成互质关系，这个计算公式计算欧拉函数。
+## 数学原理
 
-加密公式为：m^e ≡ c (mod N)。
+以常见的双素数 RSA 为例，密钥生成过程如下：
 
-解密公式为：c^d ≡ m (mod N)。
+1. 选择两个不同的大素数 `p` 和 `q`。
+2. 计算模数 `n = p × q`，`n` 的位长度就是 RSA 模长。
+3. 计算 `λ(n) = lcm(p - 1, q - 1)`。
+4. 选择满足 `1 < e < λ(n)` 且与 `λ(n)` 互素的公钥指数 `e`，常见取值为 65537。
+5. 计算私钥指数 `d`，使 `e × d ≡ 1 (mod λ(n))`。
+6. 公钥由 `(n, e)` 组成，私钥的核心参数由 `(n, d)` 组成。
 
-> - 模运算：mod（%），整数被一个正整数除时的余数。两个整数被同一个正整数除时的余数相同则称为同余数。
+实际私钥通常还保存 `p`、`q` 和中国剩余定理相关参数，以提高私钥运算效率。
 
-其中公钥就是（N，e），而私钥就是（N，d），m为明文，c为密文。
+RSA 的数学原语为：
 
-关于n，e，d这几个数字计算计算过程：
-
-两个互质数P1、P2，计算出两互质数的乘积N，用欧拉函数计算出φ(N)，再1到φ(N)之间随机选择一个整数且与φ(N)互质的e，再计算e对于φ(n)的模反元素d，这需要使用"扩展欧几里得算法"来求解d。
-
-> 这个较大的数N就是RSA算法的可靠性的关键，因为由它推导出d极其困难。
->
-> 这一系列证明过程用到的数学知识有：求模运算、最大公约数、扩展欧几里得算法、中国余数定理、欧拉函数、费马小定理等等。
-
-### 算法举例
-
-A和B要相互通信：
-
-1. A随机取大质数P1=53，P2=59，那N=53*59=3127，φ(N)=3016
-2. 取一个e=3，计算出d=2011。
-3. 只将N=3127，e=3 作为公钥传给B（公钥公开）
-4. 假设B需要加密的明文m=89，c = 89^3 mod 3127=1394，于是B传回c=1394。 （公钥加密过程）
-5. A使用c^d mod N = 1394^2011 mod 3127，就能得到明文m=89。 （私钥解密过程）
-
-### 密钥的格式
-
-密钥的生成过程使用到了6个数字：
-
-- 两个互质数，**P1**、**P2**。这两个质数越大，就越难破解。
-- 两个互质数的乘积**N**，它的长度就是密钥长度。RSA密钥一般是1024位，重要场合则为2048位。
-- N的欧拉函数计算结果**φ(N)**。
-- 在1到φ(N)之间，随机选择一个整数**e**。RSA常常选择65537。
-- 计算e对于φ(n)的模反元素**d**。
-
-将N和e封装成公钥，对外公开，N和d封装成私钥。公钥和私钥的数据都采用ASN.1语法定义，同时加了其他的信息。对ASN.1定义的二进制数据结构，输出就是 DER 格式。
-
-> - ASN.1是一套标准，是描述数据的表示、编码、传输、解码的灵活的记法。它提供了一套正式、无歧义和精确的规则以描述独立于特定计算机硬件的对象结构。
->
-> - DER，Distinguished Encoding Rules，可分辩编码规则，内容是二进制串。文件后缀通常为 “.der”。
-
-公钥语法：
-
-```
-RSAPublicKey ::= SEQUENCE {
-    modulus           INTEGER,  -- n
-    publicExponent    INTEGER   -- e
-}
+```text
+加密：c = m^e mod n
+解密：m = c^d mod n
 ```
 
-私钥语法：
+这里的 `m` 和 `c` 是有限范围内的整数。业务数据必须先经过规定的编码和填充，不能直接把这些公式当作完整的安全加密方案。
 
+## 算法举例
+
+一个小规模教学示例如下。该示例只用于展示计算关系，没有实际安全性：
+
+1. 取 `p = 53`、`q = 59`，得到 `n = 3127`、`λ(n) = 1508`。
+2. 取 `e = 3`，计算得到 `d = 503`。
+3. 公钥为 `(3127, 3)`，私钥核心参数为 `(3127, 503)`。
+4. 明文代表值 `m = 89` 时，密文为 `c = 89^3 mod 3127 = 1394`。
+5. 计算 `1394^503 mod 3127`，恢复明文代表值 `89`。
+
+## 加解密方案
+
+RSA 加密和签名使用不同的编码方案：
+
+- **RSAES-OAEP**：公钥加密方案，使用哈希、掩码生成函数和随机种子编码消息。
+- **RSAES-PKCS1-v1_5**：旧式加密方案，主要出现在兼容场景中。
+- **RSASSA-PSS**：带随机盐的概率签名方案。
+- **RSASSA-PKCS1-v1_5**：确定性 RSA 签名方案，仍广泛存在于既有证书和协议中。
+
+设 RSA 模数的字节长度为 `k`，哈希输出长度为 `hLen`，单块消息上限为：
+
+| 加密方案         | 明文长度上限            | 密文长度 |
+| ---------------- | ----------------------- | -------- |
+| RSAES-PKCS1-v1_5 | `k - 11` 字节           | `k` 字节 |
+| RSAES-OAEP       | `k - 2 × hLen - 2` 字节 | `k` 字节 |
+
+因此，117 字节明文和 128 字节密文只对应“1024 位模长＋RSAES-PKCS1-v1_5”的情况，不能作为 RSA 的固定限制。
+
+RSA 签名也不是对原始消息直接执行私钥加密。签名方案先对消息计算哈希并进行规定编码，再执行 RSA 私钥运算；验证过程使用公钥运算并检查编码和消息哈希。
+
+## 密钥
+
+RSA 相关格式承担不同职责：
+
+- **ASN.1**：描述密钥、证书等数据结构的语法。
+- **DER**：将 ASN.1 数据结构编码为确定的二进制数据。
+- **PEM**：将 DER 数据 Base64 编码，并添加页眉和页脚，便于文本存储和传输。
+- **PKCS#1**：定义 RSA 公私钥结构以及 RSA 加密、签名方案。
+- **PKCS#8**：定义通用的私钥信息容器，可以封装 RSA 或其他算法的私钥。
+- **PKCS#12**：用于打包私钥、证书及相关对象的容器，常见后缀为 `.p12` 或 `.pfx`。
+- **X.509**：定义公钥证书格式，不是 RSA 私钥格式。
+
+文件后缀不能可靠判断内容。`.pem`、`.key`、`.crt` 和 `.cer` 的具体含义取决于文件中的编码与页眉，应通过工具检查实际结构。
+
+## OpenSSL 示例
+
+OpenSSL 3.x 的 `genrsa` 默认生成 PKCS#8 私钥：
+
+```bash
+# 生成 2048 位 RSA 私钥，默认输出 PKCS#8 PEM
+openssl genrsa -out private_pkcs8.pem 2048
+
+# 提取 SubjectPublicKeyInfo 格式的公钥
+openssl rsa -in private_pkcs8.pem -pubout -out public_spki.pem
+
+# 另存为传统 PKCS#1 RSA 私钥
+openssl rsa -in private_pkcs8.pem -traditional -out private_pkcs1.pem
+
+# 提取 PKCS#1 RSAPublicKey 格式的公钥
+openssl rsa -in private_pkcs8.pem -RSAPublicKey_out -out public_pkcs1.pem
 ```
-RSAPrivateKey ::= SEQUENCE {
-  version           Version,
-  modulus           INTEGER,  -- n
-  publicExponent    INTEGER,  -- e
-  privateExponent   INTEGER,  -- d
-  prime1            INTEGER,  -- p
-  prime2            INTEGER,  -- q
-  exponent1         INTEGER,  -- d mod (p-1)
-  exponent2         INTEGER,  -- d mod (q-1)
-  coefficient       INTEGER,  -- (inverse of q) mod p
-  otherPrimeInfos   OtherPrimeInfos OPTIONAL
-}
+
+## Java 使用生成的密钥加解密
+
+下面的代码省略 PEM 文本读取和 Base64 解码，只保留加解密核心调用：
+
+```java
+KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+
+// SPKI 公钥使用 X509EncodedKeySpec 解析。
+PublicKey publicKey = keyFactory.generatePublic(
+        new X509EncodedKeySpec(readPem(Path.of("public_spki.pem")))
+);
+
+// 未加密的 PKCS#8 私钥使用 PKCS8EncodedKeySpec 解析。
+PrivateKey privateKey = keyFactory.generatePrivate(
+        new PKCS8EncodedKeySpec(readPem(Path.of("private_pkcs8.pem")))
+);
+
+// 加密和解密必须使用相同的 OAEP 参数，这里显式指定 SHA-256 和 MGF1-SHA-256。
+OAEPParameterSpec oaep = new OAEPParameterSpec(
+        "SHA-256", "MGF1", MGF1ParameterSpec.SHA256,
+        PSource.PSpecified.DEFAULT
+);
+
+// Cipher 按字节处理数据；2048 位 RSA 配合 OAEP-SHA-256 时，单次明文上限为 190 字节。
+byte[] plaintext = "Hello, RSA-OAEP!".getBytes(StandardCharsets.UTF_8);
+
+// 使用公钥加密，输出二进制密文；Base64 只用于显示和传输密文。
+Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
+cipher.init(Cipher.ENCRYPT_MODE, publicKey, oaep);
+byte[] ciphertext = cipher.doFinal(plaintext);
+
+// 使用对应私钥解密，OAEP 参数与加密时保持一致。
+cipher.init(Cipher.DECRYPT_MODE, privateKey, oaep);
+byte[] decrypted = cipher.doFinal(ciphertext);
 ```
 
-一般而言，密钥都是通过 PEM 的格式进行存储的，它是对DER的Base64的编码形式，明文格式。
-
-> - PEM，Privacy-Enhanced Mail，隐私增强邮件。PEM格式文件后缀通常为".pem"、“.cer”、“.crt”、“.key”。
-
-在ASN.1语法基础上，RSA制定了一组公钥密码学标准PKCS，PKCS #1 标准是专门为 RSA 密钥进行定义的。
-
-> PKCS，（Public-Key Cryptography Standards，公钥加密标准），是一系列公钥密码学标准，包括了许多标准，涵盖了密钥管理、数字签名、加密算法等多个方面。
-
-PKCS#1 对应的 PEM 格式如下：
-
-```
------BEGIN RSA PRIVATE KEY-----
-BASE64 ENCODED DATA
------END RSA PRIVATE KEY-----
-```
-
-注：PKCS已经公布了15个标准，其编号分别为PCKS#1~15。
-
-> PEM格式的密钥文件的后缀一般情况下都是. pem，下面几个也有不同：
->
-> PKCS#8文件的后缀为 .key
-> PKCS#12文件的后缀为 .p12, pfx
-> X.509文件后缀为.cer, .crt（X.509 是密码学里公钥证书的格式标准）
-
-### OpenSSL生成RSA密钥
-
-1，生成一个RSA密钥
-
-```csharp
-openssl genrsa -out private_pkcs1.pem 2048
-```
-
-2，从生成的RSA密钥中提取RSA公钥
-
-```
-openssl rsa -in private_pkcs1.pem -out public_pkcs1.pem -pubout -RSAPublicKey_out
-```
+私钥文件应限制访问权限。需要加密保存私钥时，可以在生成或转换命令中选择 OpenSSL 支持的加密选项，并妥善保护口令。上述 Java 读取方法针对未加密私钥，不能直接解析带口令保护的 PEM 私钥。
