@@ -23,7 +23,7 @@
 
 对称加密使用同一把密钥完成加密和解密，通信双方必须安全地共享并保管该密钥。
 
-![对称加密](C:/Users/Administrator/Documents/kimi/Workspaces/java/security-polished/encryption_s.png)
+![对称加密](encryption_s.png)
 
 常见对称分组密码包括 AES，以及仅用于历史系统兼容的 DES、3DES。
 
@@ -41,7 +41,7 @@ AES-GCM 等认证加密模式可以同时提供机密性和完整性保护。ECB
 
 公钥密码使用成对的公钥和私钥。公钥可以分发，私钥由持有者保管。
 
-![公钥加密](C:/Users/Administrator/Documents/kimi/Workspaces/java/security-polished/encryption_as.png)
+![公钥加密](encryption_as.png)
 
 公钥密码包含不同用途的算法和方案：
 

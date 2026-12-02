@@ -51,7 +51,7 @@
 
 也可以用苏杰的《人人都是产品经理》中提出需求采集的“Z方法”：
 
-![requirement_z](D:\workspace\book\techworld\product\pm\requirement_z.png)
+![requirement_z](requirement_z.png)
 
 分别以说和做、定性与定量等维度，并按产品实现时间序来进行。
 

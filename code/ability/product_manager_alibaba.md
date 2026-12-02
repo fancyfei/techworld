@@ -2,7 +2,7 @@
 
 这张图把产品经理的能力分成四组，可用于检查自己的能力结构。
 
-![产品经理能力框架](C:/Users/Administrator/Documents/kimi/Workspaces/java/ability-review/product_manager_ability.jpg)
+![产品经理能力框架](product_manager_ability.jpg)
 
 ## 四组能力
 

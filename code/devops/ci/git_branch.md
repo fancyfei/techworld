@@ -110,7 +110,7 @@ GitHub Flow 使用一个默认长期分支和若干短期主题分支。默认�
 
 功能分支和修复分支都按主题分支处理，不需要设置不同的长期分支。删除主题分支不会删除已经合并的提交和 Pull Request 中的评审记录。
 
-![GitHub Flow 的主题分支、评审、合并与部署](C:\Users\Administrator\Documents\kimi\Workspaces\技术杂项\git_flow_hub.png)
+![GitHub Flow 的主题分支、评审、合并与部署](git_flow_hub.png)
 
 ### 部署方式
 
@@ -138,7 +138,7 @@ main → pre-production → production
 
 代码按上游到下游的方向传递。`main` 具备发布条件后，修改先进入预生产分支，再进入生产分支，使各环境使用明确的代码状态。
 
-![GitLab Flow 环境分支](C:\Users\Administrator\Documents\kimi\Workspaces\技术杂项\git_flow_lab.png)
+![GitLab Flow 环境分支](git_flow_lab.png)
 
 ### 版本分支
 

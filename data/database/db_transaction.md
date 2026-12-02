@@ -135,7 +135,7 @@ MVCC 用数据的多版本替代读锁，让读与写互不阻塞。以 InnoDB �
 - 隔离性（Isolation）：并发事务之间互不干扰。并发控制技术保证隔离性，使数据库的一致性状态不会被并发执行破坏。
 - 持久性（Durability）：事务一旦提交，其修改永久生效。日志恢复技术把已提交的修改记录在日志中并落盘，系统崩溃后也能恢复。
 
-![db_trans_property](C:\Users\Administrator\Documents\kimi\Workspaces\数据库\db_trans_property.png)
+![db_trans_property](db_trans_property.png)
 
 ## 事务管理实现架构
 

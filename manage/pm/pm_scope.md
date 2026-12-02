@@ -89,7 +89,7 @@ WBS归纳和定义了项目的整个工作范围，每下降一层代表对项�
 
 WBS的结构：
 
-![pm_scope_wbs](D:\workspace\book\techworld\manage\pm\pm_scope_wbs.png)
+![pm_scope_wbs](pm_scope_wbs.png)
 
 一般项目分解三个层次左右，如：项目/子项目->任务/子任务->工作包->工作单元。项目和任务层级由项目经理管理并汇报给管理层或客户，其下子任务及工作包就是工作包层级，为内部控制而设计。
 
