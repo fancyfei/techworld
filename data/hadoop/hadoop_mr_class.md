@@ -6,7 +6,7 @@ MR程序最主要的操作是读取HDFS存储的数据/文件，将数据切成�
 
 ## MR框架的处理流程
 
-![hadoop_system](img/hadoop_mr_class_process.png)
+![hadoop_system](hadoop_mr_class_process.png)
 
 MR程序的类处理顺利是 HDFS -> InputSplit -> RecordReader -> InputFormat -> **Mapper** -> shuffle -> **Reducer** -> OutputFormat -> WriteReader -> HDFS 。
 

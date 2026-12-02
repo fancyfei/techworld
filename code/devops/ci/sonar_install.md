@@ -2,7 +2,7 @@
 
 SonarQube 是一个代码分析平台，他使用Java语言开发，由两部分组成，一个是web界面管理平台，另一个是sonar-scanner扫描器。
 
-# linux服务器上安装sonar
+## linux服务器上安装sonar
 
 1. 准备环境，安装JDK，注意安装1.8及以上，如果是openjdk，需要devel版本。
 2. 下载sonar的zip包，如sonarqube-7.3.zip，然后解压到/usr/local。
@@ -10,7 +10,7 @@ SonarQube 是一个代码分析平台，他使用Java语言开发，由两部分
 4. 因为不能root用户启动，需要创建一个用户，把sonar所在的目录授权给此用户。注意权限是700，chmod 700 ./sonarqube-7.3
 5. 最后一步，启动，bin/linux-x86-64/sonar.sh start，也可以restart重启，stop停止。
 
-# sonar功能的配置使用
+## sonar功能的配置使用
 - 访问：http://localhost:9000 ，默认用户名及密码是 admin/admin 。
 - 安装插件，默认就好。按需求选择git、SonarJava、Chinese Pack 语言包。
 - 默认情况下，不用登陆也可以访问，只是不能配置。需要强制登陆，则配置“配置-通用设置-权限”，将Force user authentication勾上。
@@ -18,7 +18,7 @@ SonarQube 是一个代码分析平台，他使用Java语言开发，由两部分
 - 创建一个普通用户，位置在“配置-权限-用户”，可选在另外一个位置“配置-权限-群组”配置具体的权限。
 - sonarscanner和maven插件，一般就是这两种使用方式，可以配合jenkins一起使用。
 
-# 配合Maven使用
+## 配合Maven使用
 - 准备maven的配置文件settings.xml 。
 - 常规配置私服略去。
 - 加一个sonar的scanner的pluginGroup：
@@ -45,7 +45,7 @@ SonarQube 是一个代码分析平台，他使用Java语言开发，由两部分
 - 配置文件中的“sonar的令牌”需要在sonar的web页面去生成，在用户列表上的“令牌”列。注意的是，只显示一次，需要复制记录下来。
 - 到此，就可以正常扫描并上传结果了。命令是正常的mvn命令后面加sonar:sonar就可以了，如"mvn install sonar:sonar"。
 
-# 配合jenkins工作
+## 配合jenkins工作
 - 安装jenkins。其实就是下载一个jenkins的war包，启动就成了。
 - 配置jenkins插件。也可以选择在启动后在web页面上安装默认插件就行，至少需要git、maven插件。
 - 配置git、maven环境。主要是git的密钥，maven的setting.xml文件，都略过。
@@ -53,7 +53,33 @@ SonarQube 是一个代码分析平台，他使用Java语言开发，由两部分
 - 组合maven的sonar插件，就是正常的项目编译Job里面的构建环节上的maven目标的最后加上sonar:sonar就行，如“install sonar:sonar”
 - 可以定时构建，也可以手工点任务。
 
-# 注意
+### 与Jenkins集成
+
+1. Jenkins->插件管理，安装插件：SonarQube Scanner for Jenkins
+
+2. SonarQube菜单：My Account -> Security，生成token。
+
+3. 生成Jenkins的全局凭据，填写上面的token。
+
+4. jenkins -> 系统设置，配置Sonar Sever。
+
+5. 全局工具配置，配置SonarQube Scanner。
+
+6. 新建Job，正常的配置代码仓库。
+
+7. Job中，SonarQube Scanner参数需要配置：
+   > sonar.projectKey=xxx
+   > sonar.projectName=x
+   > sonar.projectVersion=x.x
+   > sonar.sources=src
+   > sonar.java.binaries=target/classes
+   > sonar.language=java
+   
+9. 在SonarQube创建同名项目。
+
+10. 完成，运行。
+
+## 注意
 - 内嵌数据库只能用于测试场景
 - sonar不支持mariadb，报错Unsupported mysql version: 5.5. Minimal supported version is 5.6.
 - 先配置好数据库，再启动，否则会先使用H2数据库，再迁移，就有可能会报错。

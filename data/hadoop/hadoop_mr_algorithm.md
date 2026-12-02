@@ -12,7 +12,7 @@ MapReduce的框架中，统一处理了大量的存储、分发、错误处理�
 
 MapReduce的框架具有平滑无缝的可扩展性，利用硬件的扩展来处理增长的数据，并就近（数据）处理计算任务。在任务处理过程中，对于失效出错的节点进行无缝的接管。
 
-![mapreduce_process](img/hadoop_mapreduce_process.png)
+![mapreduce_process](hadoop_mapreduce_process.png)
 
 ## 可由框架完成的工作有：
 

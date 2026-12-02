@@ -4,7 +4,7 @@
 
 ## 效率
 
-- [工具的使用](tools/README.md)
+- [工具的使用](devops/README.md)
 
 ## 编码相关
 

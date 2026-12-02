@@ -2,7 +2,7 @@
 
 HDFS（Hadoop Distributed File System）分布式文件系统，是Hadoop的储存系统，能够实现创建文件、删除文件、移动文件等功能，文件被平均分块通过网络在多台主机上存储，就可以并行从多机器上读取。HDFS高吞吐量的数据读写的特性，能够面向大规模数据使用，可进行扩展的文件存储与传递。
 
-![hadoop_hdfs](img/hadoop_hdfs.png)
+![hadoop_hdfs](hadoop_hdfs.png)
 
 ## 主要面向的问题域
 
@@ -20,7 +20,7 @@ HDFS（Hadoop Distributed File System）分布式文件系统，是Hadoop的储�
 
 ## 写过程
 
-![hadoop_hdfs_write](img/hadoop_hdfs_write.png)
+![hadoop_hdfs_write](hadoop_hdfs_write.png)
 
 - HDFSClient 向NameNode 发起文件写入的请求。
 - NameNode 根据文件大小和文件块配置情况，返回给HDFSClient 它所管理部分DataNode 的信息（block id 和要写入的 DataNode 的列表）。
@@ -33,7 +33,7 @@ Hadoop有机架感知功能，默认不开启且不是自适应，需要告诉 H
 
 ## 读过程
 
-![hadoop_hdfs_write](img/hadoop_hdfs_read.png)
+![hadoop_hdfs_write](hadoop_hdfs_read.png)
 
 - HDFSClient 向NameNode 发起文件读取的请求。
 - NameNode 返回文件存储的DataNode 的信息：文件的所有block和这些block所在的DataNodes（包括复制节点）。

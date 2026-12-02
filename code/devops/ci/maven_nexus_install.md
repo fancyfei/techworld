@@ -1,6 +1,8 @@
 # Maven仓库Nexus的部署
 
-Maven 仓库是项目中依赖的第三方库，这个库所在的位置叫做仓库，能帮助我们管理构件（主要是JAR）。一旦工程需要依赖哪些jar包，只需要在Maven的 pom.xml 配置一下，该jar包就会自动从仓库引入到工程目录。
+Maven 仓库是项目中依赖的第三方库，这个库所在的位置叫做仓库，能帮助我们管理构件（主要是JAR）。
+
+一旦工程需要依赖哪些jar包，只需要在Maven的 pom.xml 配置一下，Maven 会先将依赖下载到本地仓库，并在构建时通过类路径引用。依赖是否打入最终构件，取决于依赖范围和打包插件配置。
 
 ## 仓库类型
 
@@ -14,7 +16,9 @@ Maven 仓库是项目中依赖的第三方库，这个库所在的位置叫做�
 
 ## 安装Nexus
 
-目前常用的搭建 Maven 私服的服务器有3种：Apache Archiva、JFrog 的 Artifactory 和 Sonatype 的 Nexus。其中Nexus是其中广泛使用的开源Maven仓库管理器，一般都会有它搭建公司内部或者团队内部的 Maven 私服仓库。
+目前常用的搭建 Maven 私服的服务器有3种：Apache Archiva、JFrog 的 Artifactory 和 Sonatype 的 Nexus。
+
+其中Nexus是其中广泛使用的开源Maven仓库管理器，一般都会有它搭建公司内部或者团队内部的 Maven 私服仓库。
 
 Nuexus3能够支持Maven、npm、Docker、YUM、Helm等格式数据的存储和发布，并且能够与Jekins、SonaQube和Eclipse等工具进行集成。
 
@@ -23,7 +27,7 @@ Nuexus3能够支持Maven、npm、Docker、YUM、Helm等格式数据的存储和�
 **一，准备环境**
 
 1. 需要Java8。
-2. 剩余内存2G以上，最低 heap size 2703MB，实际2G也可以正常运行。
+2. 剩余内存2G以上，默认配置`-Xms2703m`、`-Xmx2703m` 。实际2G也可以正常运行。
 3. 存储、CPU基本上没要求，同时Blob storage可以支持S3这种存储。
 4. 准备nexus用户，因为不建议直接使用root启动。
 5. 准备Nexus安装包，Nexus3与Nexus2有很大的不同，另外Nexus3到3.14.0版本都有远程命令执行漏洞，可能会被种挖矿病毒，最好跳过这些版本。
@@ -83,7 +87,7 @@ vi ./bin/nexus.vmoptions
 
 run和start区别是前者在当前进程运行，后者是以守护进程运行。
 
-然后访问8081端口，就可以看到登陆页面了，默认用户密码是admin/admin123，首次登陆会提示修改密码。
+然后访问8081端口，就可以看到登陆页面了，默认用户名是admin，初始密码为首次启动时生成的随机密码，保存在 /data/nexus/sonatype-work/nexus3/admin.password，首次登陆会提示修改密码。
 
 **四，注册为系统服务**
 
@@ -124,7 +128,10 @@ docker pull sonatype/nexus3
 docker run -d --name nexus3 --restart=always -p 8081:8081 -p 8082:8082 -p 8083:8083 -p 8084:8084 -p 8085:8085 sonatype/nexus3
 ```
 
-nexus的备份就是将sonatype-work文件夹备份即可。
+nexus的备份需要同时覆盖数据库和对应的Blob Store，并保持两者的状态相互对应。默认文件Blob Store位于sonatype-work数据目录内；使用自定义文件路径、S3等外部Blob Store时，需要另行备份。
 
-小版本的升级则是直接用新版本的nexus文件夹即可，大版本的升级则需要使用在 Nexus 3.x 中的 Upgrade 功能。
+小版本升级也需要先备份并停止服务，检查对应版本的升级路径，保留数据目录，再使用新版本的nexus程序目录并更新服务脚本。
 
+Nexus 3.x中的Upgrade Wizard只能用于从Nexus Repository 2迁移到Nexus Repository 3。
+
+Nexus 3自身升级应按照对应版本的官方升级路径执行。

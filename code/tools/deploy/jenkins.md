@@ -1,3 +1,0 @@
-# jenkins
-
-> *jenkins概述*
