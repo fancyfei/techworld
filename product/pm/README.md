@@ -1,42 +1,37 @@
 # 产品分析相关
 
-[lifecycle](product_lifecycle.md) 产品生命周期
+产品经理的活，一半在需求，一半在文档。
 
-[产品经理](pm.md)，了解产品经理的工作内容
+## 产品与角色
 
-## 需求分析过程
+- [产品经理](pm.md)，干什么的。跟项目经理不同，重点是创造产品、提出任务，但也得懂项目怎么管。
+- [产品生命周期](product_lifecycle.md)，引入、成长、成熟、衰退四个阶段。不同阶段打法不一样。
 
-[requirement](requirement.md)， 需求分析的过程
+## 需求
 
-[analysis](requirement_analysis.md)，需求分析
+- [需求与分析过程](requirement.md)，需求的本质是动机。有价值的需求，都藏在用户真实的目标后面。
+- [需求分析](requirement_analysis.md)，从问题到方法的转化。用户需求讲想要什么，产品需求讲怎么做。
+- [需求收集](requirement_gathering.md)，需求从哪来。访谈、问卷、原型，2C 看人群，2B 看角色。
+- [需求类型分层](requirement_type.md)，业务需求、用户需求、功能需求三层，从宏观目标一路拆到具体功能。
+- [用户分类](requirement_user.md)，用户是群体不是个体。按数量、影响力、商业价值加权，别只顾着声音大的。
 
-[gathering](requirement_gathering.md)，需求收集
+### 分析模型
 
-[kano](requirement_kano.md)，KANO模型
+- [Y 模型](requirement_y.md)，苏杰提的。用户说的、用户真正想要的、产品该做的，三层深度。
+- [KANO 模型](requirement_kano.md)，按满意度给需求分级。基本型、期望型、兴奋型，优先级就好排了。
+- [马斯洛需求层次](requirement_maslow.md)，五层动机理论。需求挖到底，基本都会回到这里。
+- [SWOT](requirement_swot.md)，优势劣势机会威胁。前期定产品方向时用，看看自己站在什么位置。
+- [5W2H](requirement_5w2h.md)，七何分析法。找线索、补疏漏，方案构思阶段很实用。
 
-[maslow](requirement_maslow.md)，马斯洛需求层次理论
+## 产品设计
 
-[type](requirement_type.md)，需求类型分层
+- [产品设计](product_rd.md)，从抽象概念到具体功能。策略、结构、功能、外观，最后要能画出来写出来。
+- [产品原型](product_prototype.md)，把需求画出来。沟通成本降下来，也是验收和研发的依据。
 
-[user](requirement_user.md)，用户
+### 三份文档
 
-[y](requirement_y.md)，分析过程“Y”模型
+按阶段递进，读者也不同。
 
-[swot](requirement_swot.md) ，用于战略分析的模型
-
-[5w2h](requirement_5w2h.md) ，分析问题的七问分析法
-
-## 产品设计过程
-
-[rd](product_rd.md)，产品设计
-
-[lifecycle](product_lifecycle.md)，产品的生命周期
-
-[brd](product_brd.md)，商业需求分析文档
-
-[mrd](product_mrd.md)，市场需求文档
-
-[prd](product_prd.md)，产品需求文档
-
-[prototype](product_prototype.md)，产品原型
-
+- [BRD 商业需求文档](product_brd.md)，定大方向。要不要做、要什么资源、能挣什么，给决策者看。
+- [MRD 市场需求文档](product_mrd.md)，市场上什么样的产品能赢。给产品、运营、研发一起商量用。
+- [PRD 产品需求文档](product_prd.md)，具体到功能和交互。开发和测试照这个干活。

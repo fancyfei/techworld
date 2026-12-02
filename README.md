@@ -1,27 +1,25 @@
 # 笔记本
-学习要有“系统”，一定要建立一套完整的知识体系，并理解其中的逻辑关系。
 
-
+学习要有「系统」，得建立一套完整的知识体系，并理解其中的逻辑关系。
 
 ## 研发
 
-每一种思维模式，都有其对应的适用场景；反之，每一种场景，也必然有与其相应的思维模式。
+每种思维模式都有对应的适用场景，反过来也一样。
 
-- [研发基础](code/README.md)，算法、设计模式，等等。
-- [Java编程语言](java/README.md)，Java基础知识提炼，JVM重点知识笔记，多线程笔记，Spring框架，等等。
-- [前端相关](frontend/README.md)，VUE等。
+- [研发基础](code/README.md)，编程的手艺活。算法、设计模式、面向对象、重构，还有 Git、Maven、Jenkins 这些工具。
+- [Java](java/README.md)，语言本身加两个深水区。JVM 怎么跑字节码，多线程怎么保证不出错，再加上 Spring 全家桶。
+- [前端](frontend/README.md)，浏览器里那点事。HTML/CSS/JS 的底子，以及 Vue 从 2 到 3 的演进。
 
 ## 项目
 
-需求分析设计，管理项目，团队效能。
+一头是产品，一头是管理。
 
-- [产品相关](product/README.md) 、产品的分析、设计、迭代。
-- [管理](manage/README.md) ，管理项目的生命周期。敏捷。团队提升。
+- [产品](product/README.md)，需求怎么挖、怎么分析、怎么写文档，再往下是领域建模和 DDD。
+- [管理](manage/README.md)，项目怎么推、团队怎么带。PMI 那套体系，加上敏捷和目标管理。
 
 ## 服务端
 
-- [数据相关](data/README.md)，数据库，NoSQL。
-- [计算与云](cloud\README.md) ，网络，AWS云，服务器相关。
+数据往哪存，服务怎么跑。
 
-
-
+- [数据](data/README.md)，从关系库到大数据的几套体系。MySQL、Elasticsearch、Hadoop、HBase、Storm。
+- [计算与云](cloud/README.md)，网络分层原理、AWS 的虚机与存储、Nginx 和 Prometheus 这些服务端基础设施。

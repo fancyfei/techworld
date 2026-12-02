@@ -1,55 +1,31 @@
-# Java相关
-[Java的架构](java_framework.md) ，了解Java开发程序常用架构
+# Java 相关
 
-[Java简介](java_evolution.md)，回顾Java的历史
+语言本身的几个主题，加两个深水区：JVM 和并发。
 
-[Java语法梳理](java_syntax.md)，Java的基础语法梳理
+## 入门
 
-[方法的相关知识](java_function.md)，方法的相关基础知识
+- [Java 架构与应用](java_framework.md)，框架是什么、为什么用。主控权在框架那边，这就是控制反转。
+- [Java 演进](java_evolution.md)，编译解释型语言。源码到字节码再到机器码，这条路一直没变。
+- [基础语法](java_syntax.md)，命名、标识符、关键字、源文件规则这些琐碎但要记牢的东西。
+- [方法](java_function.md)，格式、重载、参数传递，最基础也最容易含糊的部分。
+- [类与数据类型](java_class.md)，八种基本类型加三种引用类型。抽象类、内部类、枚举、record 都算类的变体。
+- [异常体系](java_exception.md)，另一种退出机制。受检非受检要分清，异常不该被吞掉。
+- [IO 流](java_io.md)，把各种数据源统一成流。字节流字符流、节点流处理流，装饰器模式用得最典型的地方。
+- [注解](java_annotation.md)，本质是元数据，本身不干活。得有编译器或框架去读它才有意义。
+- [反射](java_reflect.md)，运行时才看类的信息。给静态语言开了个后门，框架全靠它。
+- [网络编程](java_net.md)，建连接、传数据、管生命周期三件事。Socket 到底层，Netty 到高并发。
+- [JMM 概念](java_jmm.md)，多线程为什么会出问题。指令重排、缓存不一致，都是可见性和有序性的事。
 
-[Java各种类的详解](java_class.md)，Java的类相关知识整理
+## 并发
 
-[exception](java_exception.md) Java的异常体系
+- [线程专题](thread/README.md)，完整一条链。线程模型、内存模型、锁机制、线程安全、线程池。
+- [线程使用](java_thread.md)，怎么创建、状态怎么流转、生命周期几个阶段。
 
-[io](java_io.md) Java的IO流
+## 虚拟机
 
-[java注解](java_annotation.md) ，Java注解编程
-
-[java反射](java_reflect.md) Java的反射的应用
-
-## Thread
-
- [thread](thread/java_thread.md) 线程模型与处理
-
- [jvm线程](jvm/jvm_thead.md) JVM中线程的详细内容
-
- [线程安全](thread/thread_safe.md) 线程安全及实现
-
- [线程锁](thread/thread_lock.md) 锁机制及优化
-
- [线程池](thread/thread_pool.md) Java中的线程池实现
-
-## JVM
-
- [jvm](jvm/jvm.md) ，JVM概述
-
- [jvm内存模型](jvm/jvm_memory_model.md) 内存模型所包含的内容
-
- [jvm_gc](jvm/jvm_gc.md) JVM中垃圾回收器
-
- [jvm类加载](jvm/jvm_class_load.md) 类加载过程
-
--  [jvm类加载器](jvm/jvm_classloader.md) ，类加载器分类
-
- [jvm运行时](jvm/jvm_runtime.md) 运行原理过程
-
-- [栈帧](jvm/jvm_stack.md) 栈帧结构
-- [方法调用](jvm/jvm_method_invoke.md) 方法调用过程
-- [class文件](jvm/jvm_class_code.md) class文件结构
-
-- [jvm字节码](jvm/jvm_class_code.md) 类的字节码
+- [JVM 专题](jvm/README.md)，内存结构、垃圾回收、类加载、字节码执行，逐层往下拆。
+- [JVM 概述](java_jvm.md)，两层含义：一套规范，加一堆遵守规范的实现。
 
 ## 框架
 
- [Spring](spring/README.md) ，关于Spring框架
-
+- [Spring](spring/README.md)，IoC 管对象，AOP 管横切。MVC、事务、事件、定时任务这些都在里面。

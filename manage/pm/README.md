@@ -1,58 +1,71 @@
 # 项目管理
 
-项目管理知识体系
+按 PMI 那套知识体系整理的，五大过程组加十大领域。
 
-[project](project.md) 项目，要素、分类、生命周期。
+## 总览
 
-[project_management](project_management.md) 项目管理，五大项目管理过程分组，十大项目管理过程领域。
+- [项目](project.md)，定义很关键：临时性、独特性、有明确目标。要素、分类、生命周期都从这儿展开。
+- [项目管理](project_management.md)，把知识、技能、工具用到项目活动上。管的是约束条件之间的平衡。
 
-[pm_manager](pm_manager.md) 项目经理的职责和能力要求
+## 生命周期
 
-​	 [pm_manager_pmo](pm_manager_pmo.md) 项目管理办公室。
+- [启动](pm_life_initiating.md)，定价值、定范围、认相关方。产出项目章程，开完启动会才算正式开始。
+- [规划](pm_life_planning.md)，范围、预算、进度都在这一步定下来。计划是迭代的，不是做完就锁死。
+- [执行与监控](pm_life_executing.md)，按计划干活，同时盯着偏差。周报、变更单、会议纪要都是这阶段的工具。
+- [收尾](pm_life_closing.md)，验收、存档、释放资源。开完总结会，项目才算结束。
 
-​	 [pm_manager_leadership](pm_manager_leadership.md) 领导力。
+## 十大领域
 
-[pm_integration](pm_integration.md) 项目整合管理。
+### 整合
 
-[pm_scope](pm_scope.md) 项目范围管理。
+- [整合管理](pm_integration.md)，把其他九个领域的成果串起来。章程、计划、变更控制，都在项目经理手上。
 
-​	 [pm_scope_wbs](pm_scope_wbs.md) WBS，工作分解结构。
+### 范围
 
-[pm_schedule](pm_schedule.md) 项目进度管理。
+- [范围管理](pm_scope.md)，做且只做该做的。范围不清，后面全是扯皮。
+- [WBS](pm_scope_wbs.md)，工作分解结构。按可交付成果一层层拆，拆到能估工时为好。
 
-​	 [pm_schedule_gantt](pm_schedule_gantt.md) 甘特图。
+### 进度
 
-​	 [pm_schedule_plan](pm_schedule_plan.md) 项目进度计划。
+- [进度管理](pm_schedule.md)，保证按时交付。三约束里时间这一维，跟范围、成本互相拉扯。
+- [进度计划](pm_schedule_plan.md)，所有活动的顺序和工期怎么排，最终要落到日历上。
+- [甘特图](pm_schedule_gantt.md)，1917 年的老工具，到现在还是最直观的那张图。
 
-[pm_cost](pm_cost.md) 项目成本管理。
+### 成本
 
-[pm_quality](pm_quality.md) 项目质量管理。
+- [成本管理](pm_cost.md)，估算、预算、控制。批准后形成成本基准，后面靠挣值管理盯着。
 
-[pm_resource](pm_resource.md) 项目资源管理。
+### 质量
 
-​	 [pm_resource_team](pm_resource_team.md) 项目团队。
+- [质量管理](pm_quality.md)，质量计划、保证、控制、改进，四件事组成一个闭环。
 
-[pm_communications](pm_communications.md) 项目沟通管理。
+### 资源
 
-[pm_risk](pm_risk.md) 项目风险管理。
+- [资源管理](pm_resource.md)，人和物分开管。人看积极性和技能，物看分配效率。
+- [项目团队](pm_resource_team.md)，临时凑起来的队伍。组建、磨合、规范、高效，阶段很明显。
 
-[pm_procurement](pm_procurement.md) 项目采购管理。
+### 沟通
 
-[pm_stakeholder](pm_stakeholder.md) 项目相关方管理。
+- [沟通管理](pm_communications.md)，定策略、定计划，把对的信息在对的时间给对的人。
 
-## 项目阶段
+### 风险
 
- [initiating](pm_life_initiating.md) 项目启动。
+- [风险管理](pm_risk.md)，识别、分析、应对、监控。目标不是消灭风险，是把敞口控制在可接受范围。
 
- [planning](pm_life_planning.md) 项目规划。
+### 采购
 
- [executing](pm_life_executing.md) 项目执行与监控。
+- [采购管理](pm_procurement.md)，从外部买东西。合同是核心，SLA、备忘录、订单都算协议。
 
- [closing](pm_life_closing.md) 项目收尾。
+### 相关方
 
-## 相关理论
+- [相关方管理](pm_stakeholder.md)，谁受影响、谁有影响力，先识别再分级，然后想好怎么应对。
 
-[stacey模型](pm_stacey.md) ，为企业复杂的项目进行分类
+## 项目经理
 
+- [项目经理](pm_manager.md)，项目负责人。权力多大取决于组织授权，职责是计划、实施、控制。
+- [领导力](pm_manager_leadership.md)，指导、激励、带人。沟通占了很大比重，协商和抗压也少不了。
+- [PMO](pm_manager_pmo.md)，项目管理办公室。做标准化、共享方法论和工具，也可能直接管项目。
 
+## 理论工具
 
+- [Stacey 矩阵](pm_stacey.md)，按确定性和一致性两个维度分四块。不同区域该用哪种管理方式，一目了然。

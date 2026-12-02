@@ -1,12 +1,19 @@
-## 数据库
+# 数据库
 
-[structure](db_structure.md) 数据库管理系统的体系结构
+不绑定具体产品，讲数据库这层东西的通用原理。
 
-[storage](db_storage.md) 数据库的数据存储
+## 基础
 
-[index](db_index.md) 数据库的索引原理及分类
+- [DBMS 核心功能与结构](db_dbms.md)，数据库管理系统到底管什么。数据、DB、DBMS、DBA 几个概念先分清。
+- [DBMS 标准结构](db_structure.md)，三级模式两层映射。外模式、模式、内模式，换来的是逻辑独立性和物理独立性。
 
-[recovery](db_recovery.md) 恢复子系统、日志系统，undo/redo日志
+## 内部机制
 
-[transaction](db_transaction.md) 事务/锁
+- [数据的存储](db_storage.md)，数据库建在文件系统之上。数据、元数据、存取路径、日志，四样东西分别怎么放。
+- [索引](db_index.md)，为了少读几次磁盘。搜索码加指针构成索引项，B 树、散列几种结构各有适用场景。
+- [恢复机制](db_recovery.md)，靠冗余把库拉回正确状态。转储加日志，故障后决定哪些重做、哪些撤销。
+- [事务](db_transaction.md)，一组操作要么全成要么全不成。ACID 四个特性，以及并发带来的问题怎么解。
 
+## 子目录
+
+- [MySQL](mysql/README.md)，国内最常用的关系库，架构、InnoDB、索引、锁都在里面。

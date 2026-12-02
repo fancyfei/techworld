@@ -1,12 +1,11 @@
 # 工具相关
-集成
 
- [持续集成](ci\README.md) 
+代码和上线之间那一堆工具。
 
-1. Git
-2. Maven
-3. Sonar
+## 持续集成
 
-## Jenkins
+- [持续集成](ci/README.md)，代码提交后自动跑的那套。Git 管版本，Maven 管构建和依赖，SonarQube 管质量扫描。
 
- [Jenkins](cd\README.md) 
+## 持续交付
+
+- [持续交付](cd/README.md)，构建完自动发布。Jenkins 做流水线编排，SSH 打通机器之间的免密登录。

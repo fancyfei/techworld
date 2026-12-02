@@ -1,39 +1,19 @@
 # 管理及提升
 
-- 开发团队需要注意的事项
+项目的前前后后。
 
-[复盘](dev/case_review.md)，经验带来价值
+## 开发团队
 
-[代码质量](dev/code_quality.md)，质量才是速度
+- [开发团队](dev/README.md)，写给技术团队自己看的。复盘怎么开、代码质量怎么守、那些定律为什么值得一提。
 
-[开发法则](dev/programer_law.md)，团队协作潜规则
+## 项目管理
 
+- [项目管理](pm/README.md)，PMI 那套体系。五大过程组、十大知识领域，从启动到收尾的完整路径。
 
+## 团队管理
 
-- 项目管理
+- [团队管理](team/README.md)，目标怎么定、绩效怎么考、流程怎么改。MBO、OKR、KPI、PDCA 都在里面。
 
- [项目管理](pm/README.md)，PM的领域知识集合
+## 敏捷
 
-
-
-- 团队管理
-
-[smart](team\mbo_smart.md) ，管理目标的SMART原则
-
-[kpi](team\kpi.md) ，关键绩效指标(Key Performance Indicator)
-
-[mbo](team\mbo.md) ，目标管理(Management by Objective,MBO)
-
-[okr](team\okr.md) ，目标与关键成果（Objectives and Key Results）
-
-[okr_kpi](team\okr_kpi.md) ，okr与kpi比较
-
-[dev_kpi](team\dev_kpi.md) ，开发团队的指标库
-
-[pdca](team\pdca.md) Plan-Do-Check-Act循环，叫质量环，又被称为“戴明环”
-
-- 敏捷
-
-[agile](agile\agile.md) 敏捷项目管理
-
-[scrum](agile\scrum.md) ，“橄榄球”式敏捷方法
+- [敏捷](agile/README.md)，小步快跑的开发方式。敏捷宣言的价值观，以及 Scrum 这个最流行的落地方案。
