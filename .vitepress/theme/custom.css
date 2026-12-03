@@ -55,3 +55,27 @@
 .VPHome .VPFeatures {
   padding-bottom: 8px;
 }
+
+/* ---------- 首页 hero 的副文案与正文同级 ---------- */
+/* 只作用于首页 hero，不影响文章页、目录页与其它模块 */
+.VPHome .VPHero .text,
+.VPHome .VPHero .tagline {
+  font-size: 16px !important;
+  line-height: 1.75 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--vp-c-text-2) !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: var(--vp-c-text-2) !important;
+}
+
+.VPHome .VPHero .text {
+  margin: 20px 0 0 !important;
+}
+
+.VPHome .VPHero .tagline {
+  padding: 4px 0 0 !important;
+  margin: 0 !important;
+}

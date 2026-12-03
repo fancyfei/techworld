@@ -184,6 +184,13 @@ function readingMinutes(text) {
   return Math.max(1, Math.round(cjk / 400 + words / 220))
 }
 
+/** 字数：中文按字计，英文数字按词计 */
+function wordCount(text) {
+  const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length
+  const words = (text.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length
+  return cjk + words
+}
+
 /** 取标题后的第一段文字作为摘要 */
 function excerptOf(raw) {
   let afterTitle = false
@@ -344,8 +351,8 @@ function buildHome(posts) {
     layout: 'home',
     hero: {
       name: siteName(),
-      text: '技术笔记与知识体系',
-      tagline: `${posts.length} 篇文章，按目录读，也可按时间读`,
+      text: '被捕获并加以利用的现象的集合，自己创造并且迭代自己',
+      tagline: 'step',
       actions: [
         { theme: 'brand', text: '开始阅读', link: '/code/' },
         { theme: 'alt', text: '按时间浏览', link: '/archive' },
@@ -389,6 +396,7 @@ function buildPosts() {
       updated: info.updated || info.date || '',
       category: categoryOf(dirOf(file)),
       minutes: readingMinutes(text),
+      words: wordCount(text),
       excerpt: excerptOf(raw),
     })
   }

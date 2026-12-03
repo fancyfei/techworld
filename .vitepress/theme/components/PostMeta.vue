@@ -13,6 +13,12 @@ const post = computed(() => {
 })
 
 const fmt = (d) => (d ? d.slice(0, 10).replace(/-/g, '.') : '')
+
+/** 千字以上取整到百，读起来更干净 */
+const words = computed(() => {
+  const n = post.value?.words ?? 0
+  return n >= 1000 ? Math.round(n / 100) * 100 : n
+})
 </script>
 
 <template>
@@ -21,7 +27,7 @@ const fmt = (d) => (d ? d.slice(0, 10).replace(/-/g, '.') : '')
     <span class="sep">·</span>
     <span>{{ post.category }}</span>
     <span class="sep">·</span>
-    <span>约 {{ post.minutes }} 分钟</span>
+    <span>约 {{ words }} 字</span>
   </p>
 </template>
 
