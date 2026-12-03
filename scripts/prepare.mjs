@@ -5,16 +5,19 @@
  * 1. 每个目录的 README.md 转成 index.md（保留在仓库里，但站点上不产生 README 页面）
  * 2. 指向 README.md 的链接改写为目录地址（/code/pattern/）
  * 3. 图片等静态资源按原结构镜像复制
- * 4. 顺带生成侧边栏（.vitepress/sidebar.json）与导航（.vitepress/nav.json）
- * 5. 输出体检报告：页数、链接改写数、死链、缺失图片
+ * 4. 顺带生成侧边栏、导航、首页、归档页与文章索引 posts.json
+ * 5. 日期全部取自 git 提交记录：date = 首次提交，updated = 最后一次提交
+ * 6. 输出体检报告：页数、链接改写数、死链、缺失图片
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = path.join(ROOT, '.site')
 const CONFIG_DIR = path.join(ROOT, '.vitepress')
+const THEME_DIR = path.join(CONFIG_DIR, 'theme')
 
 const IGNORE_DIRS = new Set(['.git', '.idea', '.site', '.vitepress', 'node_modules', 'scripts', '.github'])
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'])
@@ -41,7 +44,7 @@ const mdFiles = allFiles.filter((f) => f.toLowerCase().endsWith('.md'))
 const assetFiles = allFiles.filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
 const mdSet = new Set(mdFiles)
 
-const isReadme = (f) => path.posix.basename(f).toLowerCase() === 'README.md'.toLowerCase()
+const isReadme = (f) => path.posix.basename(f).toLowerCase() === 'readme.md'
 const dirOf = (f) => (path.posix.dirname(f) === '.' ? '' : path.posix.dirname(f))
 
 /** 文件 -> 站点 URL */
@@ -81,10 +84,23 @@ function stripFences(text) {
     .join('\n')
 }
 
+/** 允许保留的 HTML 标签，其余尖括号内容一律转义（避免被 Vue 当成标签解析） */
+const SAFE_TAGS = new Set([
+  'br', 'b', 'i', 'em', 'strong', 'sub', 'sup', 'kbd', 'mark', 'small', 'hr',
+  'details', 'summary', 'div', 'span', 'img', 'a', 'p', 'ul', 'ol', 'li',
+  'table', 'thead', 'tbody', 'tr', 'td', 'th', 'code', 'pre', 'blockquote',
+])
+
+function escapeInvalidTags(text) {
+  return text.replace(/<\/?([A-Za-z][A-Za-z0-9-]*)([^>]*)>/g, (raw, name) =>
+    SAFE_TAGS.has(name.toLowerCase()) ? raw : raw.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  )
+}
+
 /** 改写单行中的 Markdown 链接 */
 function rewriteLine(line, file) {
   return line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g, (raw, bang, label, target, title) => {
-    if (bang) return raw // 图片保持相对路径（资源已镜像）
+    if (bang) return raw
     if (/^(https?:|mailto:|tel:|#|\/)/i.test(target)) return raw
     const hashIndex = target.indexOf('#')
     const linkPath = hashIndex >= 0 ? target.slice(0, hashIndex) : target
@@ -101,19 +117,6 @@ function rewriteLine(line, file) {
   })
 }
 
-/** 允许保留的 HTML 标签，其余尖括号内容一律转义（避免被 Vue 当成标签解析） */
-const SAFE_TAGS = new Set([
-  'br', 'b', 'i', 'em', 'strong', 'sub', 'sup', 'kbd', 'mark', 'small', 'hr',
-  'details', 'summary', 'div', 'span', 'img', 'a', 'p', 'ul', 'ol', 'li',
-  'table', 'thead', 'tbody', 'tr', 'td', 'th', 'code', 'pre', 'blockquote',
-])
-
-function escapeInvalidTags(text) {
-  return text.replace(/<\/?([A-Za-z][A-Za-z0-9-]*)([^>]*)>/g, (raw, name) =>
-    SAFE_TAGS.has(name.toLowerCase()) ? raw : raw.replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  )
-}
-
 function transform(text, file) {
   let inFence = false
   return text
@@ -124,7 +127,6 @@ function transform(text, file) {
         return line
       }
       if (inFence) return line
-      // 行内代码片段不参与改写与转义
       return line
         .split(/(`[^`]*`)/)
         .map((seg, index) => (index % 2 ? seg : escapeInvalidTags(rewriteLine(seg, file))))
@@ -133,7 +135,96 @@ function transform(text, file) {
     .join('\n')
 }
 
-/** 从某个目录的 README 里取出它在正文中列出的文章顺序与标题 */
+/* ------------------------------------------------------------------ */
+/* 元数据：日期来自 git，阅读时长与摘要来自正文                          */
+/* ------------------------------------------------------------------ */
+
+function gitDates() {
+  const map = new Map()
+  let out = ''
+  try {
+    out = execSync('git log --pretty=format:%ad --date=short --name-only', {
+      cwd: ROOT,
+      maxBuffer: 1 << 28,
+    }).toString()
+  } catch {
+    return map
+  }
+  let date = null
+  for (const raw of out.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line) continue
+    if (/^\d{4}-\d{2}-\d{2}$/.test(line)) {
+      date = line
+      continue
+    }
+    if (!date) continue
+    const file = line.replace(/\\/g, '/')
+    if (!file.endsWith('.md')) continue
+    const hit = map.get(file)
+    if (!hit) map.set(file, { date, updated: date })
+    else hit.date = date // 越往后遍历越早，最后留下的就是首次提交
+  }
+  return map
+}
+
+function plainText(md) {
+  return md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*`_|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function readingMinutes(text) {
+  const cjk = (text.match(/[\u4e00-\u9fa5]/g) || []).length
+  const words = (text.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length
+  return Math.max(1, Math.round(cjk / 400 + words / 220))
+}
+
+/** 取标题后的第一段文字作为摘要 */
+function excerptOf(raw) {
+  let afterTitle = false
+  for (const line of stripFences(raw).split(/\r?\n/)) {
+    const t = line.trim()
+    if (!t) continue
+    if (!afterTitle) {
+      if (/^#\s/.test(t)) afterTitle = true
+      continue
+    }
+    if (/^(#{1,6}\s|>|\||[-*+]\s|\d+\.\s|!\[|```|<)/.test(t)) continue
+    const plain = t
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[`*_]/g, '')
+      .trim()
+    if (!plain) continue
+    return plain.length > 64 ? `${plain.slice(0, 64)}…` : plain
+  }
+  return ''
+}
+
+function categoryOf(dir) {
+  if (!dir) return '未分类'
+  const segs = dir.split('/')
+  const parts = []
+  for (let i = 0; i < Math.min(segs.length, 2); i++) {
+    parts.push(dirTitle(segs.slice(0, i + 1).join('/')))
+  }
+  return parts.join(' / ')
+}
+
+/** 在正文一级标题后插入元信息组件 */
+function injectMeta(md) {
+  return md.replace(/^(#\s+.+)$/m, '$1\n\n<PostMeta />')
+}
+
+/* ------------------------------------------------------------------ */
+/* 导航与侧边栏                                                        */
+/* ------------------------------------------------------------------ */
+
 function orderedEntries(dir, { localOnly = true } = {}) {
   const readme = dir ? `${dir}/README.md` : 'README.md'
   if (!mdSet.has(readme)) return []
@@ -157,7 +248,6 @@ for (const file of mdFiles) {
   mdByDir.get(dir).push(file)
 }
 
-/** 某目录下的本地文章侧边栏项 */
 function localItems(dir) {
   const files = (mdByDir.get(dir) || []).filter((f) => !isReadme(f))
   const used = new Set()
@@ -181,8 +271,7 @@ function subdirsOf(dir) {
     if (!dirName || !dirName.startsWith(prefix)) continue
     const rest = dirName.slice(prefix.length)
     if (!rest) continue
-    const head = rest.split('/')[0]
-    set.add(prefix + head)
+    set.add(prefix + rest.split('/')[0])
   }
   return [...set].sort()
 }
@@ -215,8 +304,64 @@ function buildNav() {
   const nav = orderedEntries('', { localOnly: false })
     .filter((e) => isReadme(e.file) && dirOf(e.file))
     .map((e) => ({ text: e.text, link: pageUrl(e.file) }))
-  return nav.length ? nav : subdirsOf('').map((s) => ({ text: dirTitle(s), link: `/${s}/` }))
+  nav.push({ text: '归档', link: '/archive' })
+  return nav
 }
+
+/* ------------------------------------------------------------------ */
+/* 首页与归档页                                                        */
+/* ------------------------------------------------------------------ */
+
+function siteName() {
+  return titleOf('README.md') || '笔记本'
+}
+
+function sectionIntro(dir) {
+  const readme = `${dir}/README.md`
+  if (!mdSet.has(readme)) return ''
+  let afterTitle = false
+  for (const line of stripFences(fs.readFileSync(path.join(ROOT, readme), 'utf8')).split(/\r?\n/)) {
+    const t = line.trim()
+    if (!t) continue
+    if (!afterTitle) {
+      if (/^#\s/.test(t)) afterTitle = true
+      continue
+    }
+    if (/^(#{1,6}\s|>|\||[-*+]\s|\d+\.\s|!\[|```|<)/.test(t)) continue
+    const plain = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*_]/g, '').trim()
+    return plain.length > 48 ? `${plain.slice(0, 48)}…` : plain
+  }
+  return ''
+}
+
+function buildHome(posts) {
+  const features = subdirsOf('').map((s) => ({
+    title: dirTitle(s),
+    details: sectionIntro(s),
+    link: `/${s}/`,
+  }))
+  const frontmatter = {
+    layout: 'home',
+    hero: {
+      name: siteName(),
+      text: '技术笔记与知识体系',
+      tagline: `${posts.length} 篇文章，按目录读，也可按时间读`,
+      actions: [
+        { theme: 'brand', text: '开始阅读', link: '/code/' },
+        { theme: 'alt', text: '按时间浏览', link: '/archive' },
+      ],
+    },
+    features,
+  }
+  return `---\n${JSON.stringify(frontmatter, null, 2)}\n---\n`
+}
+
+function buildArchive() {
+  const frontmatter = { layout: 'page', sidebar: false, title: '归档' }
+  return `---\n${JSON.stringify(frontmatter, null, 2)}\n---\n\n<ArchiveList />\n`
+}
+
+/* ------------------------------------------------------------------ */
 
 function reset() {
   fs.rmSync(OUT, { recursive: true, force: true })
@@ -229,15 +374,46 @@ function writeFile(rel, content) {
   fs.writeFileSync(dest, content)
 }
 
+function buildPosts() {
+  const git = gitDates()
+  const posts = []
+  for (const file of mdFiles) {
+    if (isReadme(file)) continue
+    const raw = fs.readFileSync(path.join(ROOT, file), 'utf8')
+    const info = git.get(file) || {}
+    const text = plainText(raw)
+    posts.push({
+      path: pageUrl(file),
+      title: titleOf(file) || path.posix.basename(file, '.md'),
+      date: info.date || '',
+      updated: info.updated || info.date || '',
+      category: categoryOf(dirOf(file)),
+      minutes: readingMinutes(text),
+      excerpt: excerptOf(raw),
+    })
+  }
+  posts.sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))
+  return posts
+}
+
 function run() {
   reset()
+  const posts = buildPosts()
 
   for (const file of mdFiles) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8')
+    let out = transform(text, file)
+    if (isReadme(file)) {
+      out = dirOf(file) === '' ? buildHome(posts) : out
+    } else {
+      out = injectMeta(out)
+    }
     const outRel = isReadme(file) ? `${dirOf(file) ? dirOf(file) + '/' : ''}index.md` : file
-    writeFile(outRel, transform(text, file))
+    writeFile(outRel, out)
     stats.pages += 1
   }
+
+  writeFile('archive.md', buildArchive())
 
   for (const file of assetFiles) {
     const dest = path.join(OUT, file)
@@ -245,7 +421,6 @@ function run() {
     fs.copyFileSync(path.join(ROOT, file), dest)
   }
 
-  // 校验图片引用
   for (const file of mdFiles) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8')
     for (const m of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) {
@@ -261,10 +436,12 @@ function run() {
   }
 
   fs.mkdirSync(CONFIG_DIR, { recursive: true })
+  fs.mkdirSync(THEME_DIR, { recursive: true })
   fs.writeFileSync(path.join(CONFIG_DIR, 'sidebar.json'), JSON.stringify(buildSidebar(), null, 2))
   fs.writeFileSync(path.join(CONFIG_DIR, 'nav.json'), JSON.stringify(buildNav(), null, 2))
+  fs.writeFileSync(path.join(THEME_DIR, 'posts.json'), JSON.stringify(posts))
 
-  console.log(`\n[prepare] 页面 ${stats.pages} 篇，链接改写 ${stats.rewritten} 处，资源 ${assetFiles.length} 个`)
+  console.log(`\n[prepare] 页面 ${stats.pages} 篇，文章 ${posts.length} 条，链接改写 ${stats.rewritten} 处，资源 ${assetFiles.length} 个`)
   if (stats.deadLinks.length) {
     console.log(`[prepare] 死链 ${stats.deadLinks.length} 处：`)
     for (const d of stats.deadLinks.slice(0, 20)) console.log('  - ' + d)

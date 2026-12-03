@@ -18,3 +18,40 @@
 .VPSidebarItem.level-2 .item .text {
   font-size: 13px;
 }
+
+/* ---------- 博客化的阅读体验 ---------- */
+
+/* 标题层级拉开，文章更像文章而不是文档 */
+.vp-doc h1 {
+  font-size: 2.1rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.vp-doc h2 {
+  margin-top: 48px;
+  letter-spacing: -0.01em;
+}
+
+/* 正文行高与段落间距 */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.85;
+}
+
+.vp-doc p {
+  margin: 16px 0;
+}
+
+/* 正文宽度收窄，宽屏下更好读 */
+@media (min-width: 1280px) {
+  .VPDoc .content-container {
+    max-width: 780px;
+  }
+}
+
+/* 首页 hero 之后的板块卡片与文章流之间留白 */
+.VPHome .VPFeatures {
+  padding-bottom: 8px;
+}

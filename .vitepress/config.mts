@@ -13,10 +13,18 @@ const readJson = (name, fallback) => {
 const nav = readJson('nav.json', [])
 const sidebar = readJson('sidebar.json', {})
 
+/** 站点名取根 README 的一级标题，改标题即改站名 */
+const siteTitle = (() => {
+  const readme = path.join(here, '..', 'README.md')
+  if (!fs.existsSync(readme)) return '笔记本'
+  const hit = fs.readFileSync(readme, 'utf8').match(/^#\s+(.+?)\s*$/m)
+  return hit ? hit[1].trim() : '笔记本'
+})()
+
 export default defineConfig({
   srcDir: '.site',
   lang: 'zh-CN',
-  title: '笔记本',
+  title: siteTitle,
   description: '技术笔记与知识体系',
   cleanUrls: true,
   appearance: 'dark',

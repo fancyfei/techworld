@@ -1,6 +1,9 @@
 import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import Giscus from './components/Giscus.vue'
+import PostList from './components/PostList.vue'
+import PostMeta from './components/PostMeta.vue'
+import ArchiveList from './components/ArchiveList.vue'
 import './custom.css'
 
 export default {
@@ -8,6 +11,11 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-after': () => h(Giscus),
+      'home-features-after': () => h(PostList),
     })
+  },
+  enhanceApp({ app }) {
+    app.component('PostMeta', PostMeta)
+    app.component('ArchiveList', ArchiveList)
   },
 }
