@@ -15,7 +15,7 @@ Scrum 的核心机制是迭代加增量。
 - 工件承载信息并保证透明。
 - 规则嵌在时间盒、Sprint Goal 和完成定义里，约束前两者怎么用。
 
-![scrum_framework](D:\workspace\book\techworld\manage\agile\scrum_framework.png)
+![scrum_framework](scrum_framework.png)
 
 ## 角色
 
