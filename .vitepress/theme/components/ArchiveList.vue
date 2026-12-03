@@ -28,7 +28,7 @@ const day = (d) => (d ? d.slice(8, 10) : '')
 <template>
   <div class="archive">
     <h1 class="ar-title">归档</h1>
-    <p class="ar-sub">共 {{ posts.length }} 篇，按最后更新时间排列</p>
+    <p class="ar-sub">all {{ posts.length }} steps，按最后更新时间排列</p>
 
     <section v-for="[key, items] in groups" :key="key" class="ar-group">
       <h2 class="ar-month">{{ label(key) }}<span class="ar-count">{{ items.length }}</span></h2>

@@ -14,6 +14,11 @@ const post = computed(() => {
 
 const fmt = (d) => (d ? d.slice(0, 10).replace(/-/g, '.') : '')
 
+/** 首次提交时间 = 发布，最后提交时间 = 更新；两者相同就只显示一个 */
+const created = computed(() => fmt(post.value?.date))
+const changed = computed(() => fmt(post.value?.updated))
+const edited = computed(() => !!changed.value && changed.value !== created.value)
+
 /** 千字以上取整到百，读起来更干净 */
 const words = computed(() => {
   const n = post.value?.words ?? 0
@@ -23,7 +28,11 @@ const words = computed(() => {
 
 <template>
   <p v-if="post" class="post-meta">
-    <span>{{ fmt(post.updated) }}</span>
+    <span>{{ created }}<template v-if="edited"> 发布</template></span>
+    <template v-if="edited">
+      <span class="sep">·</span>
+      <span>{{ changed }} 更新</span>
+    </template>
     <span class="sep">·</span>
     <span>{{ post.category }}</span>
     <span class="sep">·</span>

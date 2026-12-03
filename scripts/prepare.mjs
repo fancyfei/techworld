@@ -352,7 +352,7 @@ function buildHome(posts) {
     hero: {
       name: siteName(),
       text: '被捕获并加以利用的现象的集合，自己创造并且迭代自己',
-      tagline: 'step',
+      tagline: `${posts.length} steps`,
       actions: [
         { theme: 'brand', text: '开始阅读', link: '/code/' },
         { theme: 'alt', text: '按时间浏览', link: '/archive' },
