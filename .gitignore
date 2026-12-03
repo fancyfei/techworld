@@ -22,3 +22,11 @@
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
+
+# 站点工程生成物
+node_modules/
+.site/
+.vitepress/dist/
+.vitepress/cache/
+.vitepress/sidebar.json
+.vitepress/nav.json

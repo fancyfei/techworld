@@ -1,0 +1,17 @@
+{
+  "name": "techworld-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "techworld 笔记站的 VitePress 工程",
+  "scripts": {
+    "sync": "node scripts/prepare.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/prepare.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.13"
+  }
+}
