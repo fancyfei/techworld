@@ -1,4 +1,4 @@
-# 项目管理办公室（Project Management Office）
+# PMO，项目管理办公室
 
 PMO，项目管理办公室（Project Management Office），是对与项目相关的治理过程进行标准化，并促进资源、方法论、工具和技术共享的一个组织结构。
 

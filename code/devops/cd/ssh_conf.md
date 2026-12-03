@@ -18,7 +18,7 @@ dnf install -y openssh-server openssh-clients
 
 放行防火墙， 默认 SSH 端口为 `22`：firewall-cmd --permanent --add-service=ssh
 
-## 配置两台服务器之间的 SSH 免密登录
+## 配置免密登录
 
 `192.168.16.100`-> `192.168.16.101`免密。
 
@@ -52,7 +52,7 @@ dnf install -y openssh-server openssh-clients
 
    如果需要101 -> 100，以上步骤反向操作。
 
-## `/etc/ssh/sshd_config` 常见配置与安全加固
+## 安全加固
 
 编辑 `/etc/ssh/sshd_config`，关注以下常用项：
 

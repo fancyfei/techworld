@@ -9,6 +9,6 @@
 
 ## 待补
 
-- [Scrum 角色](scrum_role.md)，Product Owner、Scrum Master、开发团队三方怎么分职责。这篇目前是空的。
+- [Scrum 角色](scrum_role.md)，Product Owner、Scrum Master、开发团队三方怎么分职责。
 
 > 敏捷文化、敏捷流程、敏捷工具这几块还没有内容。

@@ -1,4 +1,4 @@
-## OKR与KPI兼容
+# OKR与KPI兼容
 
 KPI (Key Per formance Indicators)，“关键业绩指标”。关注重点是关键指标，来反映组织在这个周期内的经营重点，用于考核成员的行为与业绩。
 

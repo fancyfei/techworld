@@ -1,4 +1,4 @@
-# Prometheus
+# Prometheus，监控和报警系统
 
 Prometheus是一个开源的系统监控和报警系统，设计思路来源于Google的Brogmon监控系统，2015 年正式发布，并加入到CNCF基金会的项目。在kubernetes体系中，通常用prometheus进行监控，也同时支持多种`exporter`采集数据，能替代Zabbix、Open-Falcon等监控系统做非容器化的场景下的监控。
 

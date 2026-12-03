@@ -1,4 +1,4 @@
-# filebeat
+# Filebeat，轻量型日志采集器
 
 Filebeat是Elastic旗下Beats系列产品中的一员，轻量型日志采集器。Elastic就是那个最为广泛使用的ELK（Elasticsearch , Logstash, Kibana）日志采集分析方案的开源软件提供商。它采集日志的方式是监控指定的日志文件，然后将数据输出到指定的目的地（Elasticsearch 、Logstash、Kafka等），这种方案对上层应用无侵入，有很好的可扩展性。
 

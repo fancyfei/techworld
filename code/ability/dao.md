@@ -1,4 +1,4 @@
-# DAO 层框架
+# DAO 层框架的关注层次
 
 DAO 层负责封装数据访问，涉及数据源、SQL 执行、对象映射和事务协作。常见技术路线包括 JDBC/JdbcTemplate、JPA/Hibernate、MyBatis 和 Spring Data。先理解它们的分工，再深入项目实际使用的一种或两种。
 

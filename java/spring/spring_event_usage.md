@@ -1,4 +1,4 @@
-# Spring Event 使用指南
+# Spring Event 典型实践
 
 ## 一、典型应用
 
