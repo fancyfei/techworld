@@ -1,4 +1,4 @@
-# Java 的数据类型：类
+# Java数据类型：类
 
 Java 数据类型分两大类：8 个基本类型（字符类型 char、布尔类型 boolean，以及数值类型 byte、short、int、long、float、double）和 3 种引用类型（类、接口、数组）。
 
