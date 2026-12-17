@@ -18,7 +18,7 @@ Node.js 是运行时，语言是 JavaScript，语法由 ECMAScript 规范定义�
 
 ## 分层架构
 
-![Node.js 架构分层图](node_arch.png)
+![arch](node_arch.png)
 
 运行时按职责分为四块：
 
