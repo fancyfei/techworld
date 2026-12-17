@@ -20,7 +20,7 @@ JDK 的核心类型按根类型划分为六个家族：
 
 核心类体系如下图：
 
-![arch](D:\workspace\WorkBuddy\知识库\java_jdk_class_arch.png)
+![arch](java_jdk_class_arch.png)
 
 ## 顶层基类：`java.lang.Object`
 
