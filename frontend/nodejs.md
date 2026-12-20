@@ -2,6 +2,8 @@
 
 Node.js 是基于 Chrome V8 引擎的 JavaScript 运行时。它在 V8 之上提供文件、网络、进程等系统能力，让 JavaScript 脱离浏览器，运行在服务器、桌面与命令行中。
 
+而且，Node.js 也是前端工具链的底层底座，如`npm`、`Webpack`、`ESLint`，都运行在 Node.js 之上。
+
 ## Node.js 的定位
 
 ### 定义
@@ -101,16 +103,16 @@ console.log('同步代码最先执行');
 
 - **回调函数**：早期的标准写法，异步操作完成时执行，是事件循环投递结果的载体。多层嵌套形成回调地狱，错误处理逐层分散。
 - **Promise**：把一次异步操作封装为对象，以状态描述结果，支持链式组合。
-- **async/await**：基于 Promise 的语法语法糖，让异步代码以同步顺序书写，错误用 try/catch 统一捕获。
+- **async/await**：基于 Promise 的语法糖，让异步代码以同步顺序书写，错误用 try/catch 统一捕获。
 
 ### 并发模型
 
 Node.js 的并发由单线程事件循环 + 操作系统 I/O 多路复用 + libuv 线程池共同支撑，并在需要多核算力时提供多进程/多线程扩展：
 
-- 单线程事件循环 + I/O 多路复用 主线程跑 JS，网络等 I/O 交由 epoll / kqueue / IOCP 监听，就绪后回调入队。 
-- libuv 线程池， C 层维护默认大小为 4（可设 UV_THREADPOOL_SIZE）的工作线程。
+- 单线程事件循环 + I/O 多路复用 主线程跑 JS，网络等 I/O 交由 epoll / kqueue / IOCP 监听，就绪后回调入队。
+- libuv 线程池，C 层维护默认大小为 4（可设 UV_THREADPOOL_SIZE）的工作线程。
 - 多进程（child_process / cluster），启动多个独立 Node.js 进程，各自拥有独立 V8 实例与内存空间，利用多核 CPU。
-- 工作线程（worker_threads），在同一进程内开启多个 JS 线程，支持 MessageChannel 或 SharedArrayBuffer 共享内存。 
+- 工作线程（worker_threads），在同一进程内开启多个 JS 线程，支持 MessageChannel 或 SharedArrayBuffer 共享内存。
 
 JS 代码始终在一个线程上执行，没有线程切换开销，也不需要锁。高并发依赖的不是多线程，而是一个线程承接大量连接，连接数不随线程数线性膨胀。
 
@@ -127,4 +129,4 @@ JS 代码始终在一个线程上执行，没有线程切换开销，也不需�
 | 桌面     | Electron                  | 基于 Node.js 与 Chromium，VS Code、Slack 采用              |
 | 实时通信 | Socket.io                 | 长连接与事件推送                                           |
 
-近年来社区也涌现了 **Deno**，主打安全优先、原生 TypeScript、贴近 Web 标准。还有 **Bun**，基于 JavaScriptCore 引擎、Zig 编写，主打极快的启动速度、执行性能以及一体化开发工具链，旨在减少前端/全栈工程中拼凑大量独立工具的复杂度。
+社区也涌现了 **Deno**，Go 语言编写，主打安全优先、原生 TypeScript、贴近 Web 标准。还有 **Bun**，基于 JavaScriptCore 引擎、Zig 编写，主打启动速度、执行性能以及一体化开发工具链，旨在减少前端/全栈工程中拼凑大量独立工具的复杂度。
