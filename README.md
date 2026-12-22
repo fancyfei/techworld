@@ -1,6 +1,18 @@
-# 源路漫漫皆吾之道
+# 漫漫时光里
 
-有「系统」？得想办法建立一套完整的知识体系，并理清其中的逻辑关系。
+控制复杂性是编程的本质。
+
+- Explicit is better than implicit.
+- Simple is better than complex.
+- Complex is better than complicated.
+
+简单是可靠的前提条件。
+
+- 简单到明显没有缺陷，或者是复杂到没有明显缺陷。
+
+“All problems in computer science can be solved by another level of indirection”
+
+「系统」？建立一套完整的体系，并理清其中的逻辑关系。
 
 ## 编码
 

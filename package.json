@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "techworld 笔记站的 VitePress 工程",
+  "description": "techworld 技术博客 静态工程",
   "scripts": {
     "sync": "node scripts/prepare.mjs",
     "dev": "node scripts/dev.mjs",

@@ -59,7 +59,7 @@ public class UserRegisteredListener {
 
 依赖关系上解耦：发布者只需要知道事件的含义，不需要知道有哪些监听器及其具体操作。
 
->默认情况下，事件发布和监听器执行仍然发生在同一个线程中。
+> 默认情况下，事件发布和监听器执行仍然发生在同一个线程中。
 
 ### 3. 事件的类型匹配
 
@@ -93,11 +93,11 @@ public void handle(UserRegisteredEvent event) {
 
 同时需要启用 Spring 的异步方法支持，例如使用 `@EnableAsync`。
 
->异步执行会改变线程上下文、异常传播和事务参与方式。
+> 异步执行会改变线程上下文、异常传播和事务参与方式。
 
 ### 5. Spring Event 与业务事务
 
-Spring Event 本身不提供事务管理，也不保证事件与业务数据具有原子性，需要额外的代码处理事务。
+Spring Event 本身不提供事务管理，也不保证事件与业务数据具有原子性，需要额外的机制处理事务。
 
 在事务方法中发布普通事件时，默认同步监听器会在发布调用期间执行，此时业务事务可能尚未提交。
 
@@ -124,9 +124,9 @@ public void handle(UserRegisteredEvent event) {
 
 `@TransactionalEventListener` 默认绑定到 `AFTER_COMMIT` 阶段。
 
->事务事件监听器适合处理提交后的通知、缓存更新等工作，但它不是可靠的消息队列。
+> 事务事件监听器适合处理提交后的通知、缓存更新等工作，但它不是可靠的消息队列。
 >
->若要求进程崩溃后仍然能够保证事件投递，单纯依靠 Spring Event 不够，通常需要 MQ 方案。
+>若要求进程崩溃后仍然能够保证事件投递，单纯依靠 Spring Event 不够，通常需要消息队列方案。
 
 ## 二、核心架构与接口体系
 
@@ -136,14 +136,15 @@ Spring Event 的核心实现集中在事件发布、监听器管理和监听器�
 
 ![arch](spring_event_arch.jpg)
 
-监听器的工作分为注册和分发：
+### 2. 事件载体：ApplicationEvent 与 PayloadApplicationEvent
 
-- 注册发生在容器初始化期：识别监听方法，包装为统一的监听器形式，注册到事件广播器 `ApplicationEventMulticaster` 中。
-- 分发发生在事件发布时：广播器从已注册的监听器中筛选匹配项，依次调用或交由配置的执行器处理。
+`ApplicationEvent` 是 Spring 传统事件模型的基类，继承自 Java 的 `EventObject`。其中 `source` 表示事件来源，业务数据由事件自身的属性承载。
 
-### 2. ApplicationEventPublisher
+对于普通 POJO 事件，Spring 会使用 `PayloadApplicationEvent` 包装事件对象，使其进入统一的事件分发体系。
 
-`ApplicationEventPublisher` 是事件发布的核心抽象。
+### 3. 发布者：ApplicationEventPublisher
+
+`ApplicationEventPublisher` 是事件发布的核心接口。
 
 ```
 public interface ApplicationEventPublisher {
@@ -158,15 +159,26 @@ public interface ApplicationEventPublisher {
 
 其职责是提供统一的事件发布入口，屏蔽事件分发的具体实现。发布入口接收 `Object`，使普通 Java 对象也能作为事件发布。
 
-`ApplicationContext` 继承了 `ApplicationEventPublisher`，因此 Spring 容器本身也可以发布事件。
+> `ApplicationContext` 继承了 `ApplicationEventPublisher`，因此 Spring 容器本身也可以发布事件。
 
-### 3. ApplicationEvent 与 PayloadApplicationEvent
+### 4. 监听器：ApplicationListener
 
-`ApplicationEvent` 是 Spring 传统事件模型的基类，继承自 Java 的 `EventObject`。其中 `source` 表示事件来源，业务数据由事件自身的属性承载。
+ `ApplicationListener`继承了EventListener接口，所有的监听器都实现该接口，并注册到事件注册表ApplicationContext中。接收事件，并触发事件的操作。
 
-对于普通 POJO 事件，Spring 会使用 `PayloadApplicationEvent` 包装事件对象，使其进入统一的事件分发体系。
+监听器的工作分为注册和分发：
 
-### 4. ApplicationEventMulticaster
+- 注册发生在容器初始化期：识别监听方法，包装为统一的监听器形式，注册到事件广播器 `ApplicationEventMulticaster` 中。
+- 分发发生在事件发布时：广播器从已注册的监听器中筛选匹配项，依次调用或交由配置的执行器处理。
+
+监听器的两种声明方式
+
+- **编程式监听**：实现 `ApplicationListener` 接口，通过泛型参数声明关注的事件类型。
+
+- **声明式监听**：使用 `@EventListener`/`@TransactionalEventListener` 注解普通方法，方法参数即事件类型。
+
+两种方式最终都统一注册到事件广播器中，由同一套分发体系调度；`@EventListener` 本质上是建立在既有事件体系之上的方法适配机制。
+
+### 5. 广播器：ApplicationEventMulticaster
 
 `ApplicationEventMulticaster` 是事件分发的核心接口，负责管理监听器并向匹配的监听器广播事件。
 
@@ -177,15 +189,7 @@ public interface ApplicationEventPublisher {
 - 将事件分发给匹配的监听器。
 - 支持通过执行器控制监听器的调用方式。
 
-常见实现是 `SimpleApplicationEventMulticaster`，其分发细节见底层调用链。
-
-### 5. 监听器的两种声明方式
-
-**编程式监听**：实现 `ApplicationListener` 接口，通过泛型参数声明关注的事件类型。
-
-**声明式监听**：使用 `@EventListener` 注解普通方法，方法参数即事件类型。
-
-两种方式最终都统一注册到事件广播器中，由同一套分发体系调度；`@EventListener` 本质上是建立在既有事件体系之上的方法适配机制。
+常见实现是 `SimpleApplicationEventMulticaster`。
 
 ## 三、底层调用链
 
@@ -238,7 +242,7 @@ ApplicationListener.onApplicationEvent(...)
 1. `getApplicationListeners(event, type)`：返回适用于当前事件的监听器集合。
 2. `invokeListener(listener, event)`：调用监听器。未配置执行器时在当前线程同步执行；配置执行器后，将支持异步执行的监听器提交给执行器。
 
->Spring Framework 6.1 及之后的版本通过 `ApplicationListener.supportsAsyncExecution()` 区分监听器是否支持异步执行。
+> Spring Framework 6.1 及之后的版本通过 `ApplicationListener.supportsAsyncExecution()` 区分监听器是否支持异步执行。
 
 ### 4. 方法适配：ApplicationListenerMethodAdapter
 
