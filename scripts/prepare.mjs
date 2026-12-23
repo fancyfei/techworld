@@ -341,6 +341,31 @@ function sectionIntro(dir) {
   return ''
 }
 
+/** 首页副标题：根 README 开篇（第一个二级标题之前）的正文，一句一行交给前端滚动 */
+function heroLead() {
+  if (!mdSet.has('README.md')) return []
+  const parts = []
+  let started = false
+  for (const line of stripFences(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8')).split(/\r?\n/)) {
+    const t = line.trim()
+    if (/^#\s/.test(t)) {
+      started = true
+      continue
+    }
+    if (!started) continue
+    if (/^#{2,6}\s/.test(t)) break
+    if (!t) continue
+    if (/^(?:[-*+]\s|\d+\.\s|>|\||!\[|```|<)/.test(t)) continue
+    const plain = t
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[`*_]/g, '')
+      .trim()
+    if (plain) parts.push(plain)
+  }
+  return parts
+}
+
 function buildHome(posts) {
   const features = subdirsOf('').map((s) => ({
     title: dirTitle(s),
@@ -351,8 +376,6 @@ function buildHome(posts) {
     layout: 'home',
     hero: {
       name: siteName(),
-      text: '“All problems in computer science can be solved by another level of indirection”',
-      tagline: `${posts.length} steps`,
       actions: [
         { theme: 'brand', text: '开始', link: '/code/' },
         { theme: 'alt', text: '按时间', link: '/archive' },
@@ -429,6 +452,14 @@ function run() {
     fs.copyFileSync(path.join(ROOT, file), dest)
   }
 
+  // 站点图标：VitePress 会把 .site/public 原样拷到产物根，路径固定为 /favicon.ico
+  const favicon = path.join(CONFIG_DIR, 'favicon.ico')
+  if (fs.existsSync(favicon)) {
+    const dest = path.join(OUT, 'public', 'favicon.ico')
+    fs.mkdirSync(path.dirname(dest), { recursive: true })
+    fs.copyFileSync(favicon, dest)
+  }
+
   for (const file of mdFiles) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8')
     for (const m of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) {
@@ -448,6 +479,7 @@ function run() {
   fs.writeFileSync(path.join(CONFIG_DIR, 'sidebar.json'), JSON.stringify(buildSidebar(), null, 2))
   fs.writeFileSync(path.join(CONFIG_DIR, 'nav.json'), JSON.stringify(buildNav(), null, 2))
   fs.writeFileSync(path.join(THEME_DIR, 'posts.json'), JSON.stringify(posts))
+  fs.writeFileSync(path.join(THEME_DIR, 'home.json'), JSON.stringify({ tagline: heroLead() }))
 
   console.log(`\n[prepare] 页面 ${stats.pages} 篇，文章 ${posts.length} 条，链接改写 ${stats.rewritten} 处，资源 ${assetFiles.length} 个`)
   if (stats.deadLinks.length) {

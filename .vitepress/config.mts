@@ -29,6 +29,7 @@ export default defineConfig({
   cleanUrls: true,
   appearance: 'dark',
   lastUpdated: true,
+  head: [['link', { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' }]],
   // 正文里有大量 localhost 访问示例，不是站内链接，跳过检查
   ignoreDeadLinks: [/^https?:\/\/localhost/],
 

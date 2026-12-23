@@ -1,18 +1,22 @@
 # 漫漫时光里
 
+All problems in computer science can be solved by another level of indirection.
+
 控制复杂性是编程的本质。
 
-- Explicit is better than implicit.
-- Simple is better than complex.
-- Complex is better than complicated.
+Explicit is better than implicit.
+
+Simple is better than complex.
+
+Complex is better than complicated.
 
 简单是可靠的前提条件。
 
-- 简单到明显没有缺陷，或者是复杂到没有明显缺陷。
+简单到明显没有缺陷，或者是复杂到没有明显缺陷。
 
-“All problems in computer science can be solved by another level of indirection”
+路漫漫其修远兮，吾将上下而求索。
 
-「系统」？建立一套完整的体系，并理清其中的逻辑关系。
+Life is a journey, not a destination.
 
 ## 编码
 

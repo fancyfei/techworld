@@ -31,3 +31,4 @@ node_modules/
 .vitepress/sidebar.json
 .vitepress/nav.json
 .vitepress/theme/posts.json
+.vitepress/theme/home.json
